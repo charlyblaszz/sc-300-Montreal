@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulador Microsoft</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    display:flex;
+    height:100vh;
+}
+
+#casePanel{
+    width:40%;
+    background:#f2f2f2;
+    padding:20px;
+    border-right:3px solid black;
+    overflow-y:auto;
+    transition:0.3s;
+    position:relative;
+}
+
+#casePanel.collapsed{
+    width:40px;
+    padding:5px;
+}
+
+#casePanel pre{
+    white-space: pre-wrap;
+    font-size:14px;
+    line-height:1.4;
+}
+
+#toggleBtn{
+    position:absolute;
+    right:-18px;
+    top:10px;
+    width:35px;
+    height:35px;
+    background:black;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#questionPanel{
+    flex:1;
+    padding:30px;
+}
+
+.option{
+    margin:12px 0;
+}
+
+select{
+    padding:6px;
+    margin-top:6px;
+    min-width:300px;
+}
+
+button{
+    margin:10px 5px;
+    padding:10px 15px;
+    cursor:pointer;
+}
+
+#feedback{
+    margin-top:15px;
+}
+
+#score{
+    font-size:18px;
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= CASE STUDY PANEL ================= -->
+
+<div id="casePanel">
+<button id="toggleBtn" onclick="togglePanel()">⮜</button>
+<h2>Caso de estudio</h2>
+<pre id="caseStudy"></pre>
+</div>
+
+<!-- ================= QUESTION PANEL ================= -->
+
+<div id="questionPanel">
+
+<h2 id="questionText"></h2>
+
+<div id="options"></div>
+
+<button onclick="submitAnswer()">Responder</button>
+<button onclick="nextQuestion()">Siguiente pregunta</button>
+<button onclick="finishQuiz()">Finalizar</button>
+<button onclick="restartQuiz()">Reiniciar</button>
+
+<div id="feedback"></div>
+<div id="score"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+{
+  "caseStudy": "Caso de estudio\n\nDescripción general\n\nContoso, Ltd. es una empresa de consultoría que tiene una oficina principal en Montreal y oficinas sucursales en Londres y Seattle.\n\nContoso tiene una asociación con una empresa llamada Fabrikam, Inc.\n\nFabrikam tiene un inquilino de Microsoft Entra llamado fabrikam.com.\n\nEntorno existente. Entorno local\n\nLa red local de Contoso contiene un dominio de Active Directory llamado contoso.com. El dominio contiene una unidad organizativa (OU) llamada Contoso_Resources. La OU Contoso_Resources contiene todos los usuarios y equipos.\n\nEl dominio de Active Directory contoso.com contiene los usuarios relevantes que se muestran en la siguiente tabla.\n\nNombre | Oficina | Departamento\nAdmin1 | Montreal | Helpdesk\nUser1 | Montreal | RR. HH.\nUser2 | Montreal | RR. HH.\nUser3 | Montreal | RR. HH.\nAdmin2 | Londres | Helpdesk\nUser4 | Londres | Finanzas\nUser5 | Londres | Ventas\nUser6 | Londres | Ventas\nAdmin3 | Seattle | Helpdesk\nUser7 | Seattle | Ventas\nUser8 | Seattle | Ventas\nUser9 | Seattle | Ventas\n\nContoso también incluye un departamento de marketing que tiene usuarios en cada oficina.\n\nEntorno existente. Entorno de Microsoft 365/Azure\n\nContoso tiene un inquilino de Microsoft Entra llamado contoso.com que tiene las siguientes licencias asociadas:\n\n• Microsoft Office 365 Enterprise E5\n• Enterprise Mobility + Security E5\n• Windows 10/11 Enterprise E3\n• Project Plan 3\n\nMicrosoft Entra Connect está configurado entre Microsoft Entra ID y Active Directory Domain Services (AD DS). Solo se sincroniza la OU Contoso_Resources.\n\nLos administradores de Helpdesk usan rutinariamente el centro de administración de Microsoft 365 para administrar la configuración de usuarios.\n\nActualmente, los administradores de usuarios usan el centro de administración de Microsoft 365 para asignar licencias manualmente. Todos los usuarios tienen todas las licencias asignadas excepto las siguientes excepciones:\n\n• Los usuarios de la oficina de Londres tienen la licencia de Microsoft 365 Phone System sin asignar.\n• Los usuarios de la oficina de Seattle tienen la licencia de Yammer Enterprise sin asignar.\n\nLos valores de seguridad predeterminados están deshabilitados para contoso.com.\n\nContoso usa Microsoft Entra Privileged Identity Management (PIM) para proteger los roles administrativos.\n\nEntorno existente. Declaraciones del problema\n\nContoso identifica los siguientes problemas:\n\n• Actualmente, todos los administradores de Helpdesk pueden administrar licencias de usuario en todo el inquilino de Microsoft 365.\n• Los administradores de usuarios informan que es tedioso configurar manualmente los diferentes requisitos de licencias para cada oficina de Contoso.\n• Los administradores de Helpdesk pasan demasiado tiempo aprovisionando acceso interno y de invitados a los servicios y aplicaciones requeridos de Microsoft 365.\n• Actualmente, los administradores de Helpdesk pueden realizar tareas usando el rol de Administrador de usuarios sin justificación ni aprobación.\n• Cuando se selecciona Logs node en Microsoft Entra ID, aparece un mensaje de error que indica que la integración de Log Analytics no está habilitada.\n\nRequisitos. Cambios planificados\n\nContoso planea implementar los siguientes cambios:\n\n• Implementar el restablecimiento de contraseña de autoservicio (SSPR).\n• Analizar los registros de actividad de Azure usando Azure Monitor.\n• Simplificar la asignación de licencias para nuevos usuarios agregados al inquilino.\n• Colaborar con los usuarios de Fabrikam en una campaña conjunta de marketing.\n• Configurar el rol de Administrador de usuarios para requerir justificación y aprobación para activarse.\n• Implementar una aplicación web personalizada de línea de negocio de Azure llamada App1. App1 será accesible desde Internet y se autenticará usando cuentas de Microsoft Entra.\n• Para nuevos usuarios en el departamento de marketing, implementar un flujo de trabajo de aprobación automatizado para proporcionar acceso a un sitio de Microsoft SharePoint Online, grupo y aplicación.\n\nContoso planea adquirir una empresa llamada Adatum Corporation. Se crearán cien nuevos usuarios de Adatum en un dominio de Active Directory llamado Adatum. Los usuarios estarán ubicados en Londres y Seattle.\n\nRequisitos. Requisitos técnicos\n\nContoso identifica los siguientes requisitos técnicos:\n\n• Todos los usuarios deben sincronizarse desde AD DS al inquilino de Azure AD contoso.com.\n• App1 debe tener un URI de redirección establecido en https://contoso.com/auth-response.\n• La asignación de licencias para nuevos usuarios debe asignarse automáticamente según la ubicación del usuario.\n• Los usuarios de Fabrikam deben tener acceso al sitio de SharePoint del departamento de marketing por un máximo de 90 días.\n• Las acciones administrativas realizadas en Microsoft Entra ID deben auditarse. Los registros de auditoría deben conservarse durante un año.\n• Los administradores de Helpdesk deben poder administrar licencias solo para los usuarios de su oficina respectiva.\n• Se debe forzar a los usuarios a cambiar su contraseña si existe una probabilidad de que la identidad del usuario haya sido comprometida.",
+  "questions": [
+    {
+      "question": "Necesitas modificar la configuración del rol de Administrador de usuarios para cumplir con los requisitos técnicos.\n\n¿Qué dos acciones deberías realizar para el rol? Cada respuesta correcta presenta parte de la solución.\n\nNOTA: Cada selección correcta vale un punto.",
+      "type": "checkbox",
+      "options": {
+        "A": "Seleccionar Requerir justificación en la activación.",
+        "B": "Seleccionar Requerir información de ticket en la activación.",
+        "C": "Modificar la configuración Expirar asignaciones elegibles después de.",
+        "D": "Establecer todas las asignaciones como Elegibles.",
+        "E": "Establecer todas las asignaciones como Activas."
+      },
+      "correct": [
+        "A",
+        "D"
+      ],
+      "explanation": {
+        "yes": "Requerir justificación en la activación y establecer todas las asignaciones como elegibles asegura que el rol se active solo cuando sea necesario y con control mediante PIM, cumpliendo con los requisitos de aprobación y menor privilegio.",
+        "no": {
+          "B": "Requerir información de ticket no es un requisito mencionado para la activación del rol.",
+          "C": "Modificar la expiración de asignaciones elegibles no aborda directamente la necesidad de justificación y control.",
+          "E": "Establecer todas las asignaciones como activas elimina el control de privilegios bajo demanda."
+        }
+      }
+    },
+    {
+  "question": "Necesitas cumplir con los requisitos técnicos para la administración de licencias por parte de los administradores de Helpdesk.\n\n¿Qué deberías crear primero y qué herramienta deberías usar? Para responder, selecciona las opciones apropiadas en el área de respuesta.\n\nNOTA: Cada selección correcta vale un punto.",
+  "type": "dropdown",
+  "items": [
+    {
+      "label": "Objeto a crear para cada oficina sucursal:",
+      "options": [
+        "Una unidad administrativa",
+        "Un rol personalizado",
+        "Un grupo de seguridad de usuarios dinámico",
+        "Una OU"
+      ],
+      "correct": "Una unidad administrativa"
+    },
+    {
+      "label": "Herramienta a usar:",
+      "options": [
+        "Centro de administración de Azure Active Directory",
+        "Centro administrativo de Active Directory",
+        "Módulo de Active Directory para Windows PowerShell",
+        "Centro de administración de Microsoft 365"
+      ],
+      "correct": "Centro de administración de Azure Active Directory"
+    }
+  ],
+  "explanation": {
+    "yes": "Las unidades administrativas permiten delegar la administración de usuarios por ubicación u oficina dentro de Microsoft Entra ID, y se crean y administran desde el Centro de administración de Azure Active Directory.",
+    "no": "Los roles personalizados, grupos dinámicos y OUs no proporcionan por sí mismos la segmentación administrativa requerida en Microsoft Entra ID para limitar la administración de licencias por oficina, y las otras herramientas no se usan para administrar unidades administrativas en la nube."
+  }
+},
+{
+  "question": "Necesitas sincronizar los usuarios de Adatum. La solución debe cumplir con los requisitos técnicos.\n\n¿Qué deberías hacer?",
+  "options": {
+    "A": "Desde el asistente de Microsoft Entra Connect, seleccionar Personalizar opciones de sincronización.",
+    "B": "Desde PowerShell, ejecutar Set-ADSyncScheduler.",
+    "C": "Desde PowerShell, ejecutar Start-ADSyncSyncCycle.",
+    "D": "Desde el asistente de Microsoft Entra Connect, seleccionar Cambiar inicio de sesión de usuario."
+  },
+  "correct": "A",
+  "explanation": {
+    "yes": "Personalizar las opciones de sincronización en el asistente de Microsoft Entra Connect permite agregar y sincronizar un dominio adicional como Adatum, cumpliendo con los requisitos técnicos.",
+    "no": {
+      "B": "Set-ADSyncScheduler solo modifica la programación de sincronización, no agrega nuevos dominios.",
+      "C": "Start-ADSyncSyncCycle solo fuerza un ciclo de sincronización existente.",
+      "D": "Cambiar el inicio de sesión de usuario no se utiliza para agregar dominios adicionales a la sincronización."
+    }
+  }
+},
+{
+  "question": "Necesitas resolver el problema de los usuarios del departamento de ventas.\n\n¿Qué deberías configurar para el inquilino de Azure AD?",
+  "options": {
+    "A": "la configuración de dispositivos",
+    "B": "la configuración de revisiones de acceso",
+    "C": "la configuración de usuarios",
+    "D": "los valores de seguridad predeterminados"
+  },
+  "correct": "A",
+  "explanation": {
+    "yes": "La configuración de dispositivos en Azure AD controla características relacionadas con el registro y administración de dispositivos que afectan el acceso de los usuarios, lo que resuelve el problema identificado para el departamento de ventas.",
+    "no": {
+      "B": "Las revisiones de acceso se usan para revisar permisos, no para resolver problemas de acceso de dispositivos.",
+      "C": "La configuración de usuarios no aborda directamente los problemas relacionados con dispositivos.",
+      "D": "Los valores de seguridad predeterminados proporcionan configuraciones básicas de seguridad, pero no solucionan específicamente el problema del departamento de ventas."
+    }
+  }
+},
+{
+  "question": "Necesitas cumplir con los requisitos técnicos para la administración de licencias por parte de los administradores de Helpdesk.\n\n¿Qué deberías crear primero y qué herramienta deberías usar? Para responder, selecciona las opciones apropiadas en el área de respuesta.\n\nNOTA: Cada selección correcta vale un punto.",
+  "type": "dropdown",
+  "items": [
+    {
+      "label": "Objeto a crear para cada oficina sucursal:",
+      "options": [
+        "Una unidad administrativa",
+        "Un rol personalizado",
+        "Un grupo de seguridad de usuarios dinámico",
+        "Una OU"
+      ],
+      "correct": "Una unidad administrativa"
+    },
+    {
+      "label": "Herramienta a usar:",
+      "options": [
+        "Centro de administración de Microsoft Entra",
+        "Centro administrativo de Active Directory",
+        "Módulo de Active Directory para Windows PowerShell",
+        "Portal de cumplimiento de Microsoft Purview"
+      ],
+      "correct": "Centro de administración de Microsoft Entra"
+    }
+  ],
+  "explanation": {
+    "yes": "Las unidades administrativas permiten delegar la administración de usuarios por oficina dentro de Microsoft Entra ID, y se crean y administran desde el Centro de administración de Microsoft Entra.",
+    "no": "Los roles personalizados, grupos dinámicos y OUs no proporcionan la segmentación administrativa requerida en Microsoft Entra ID para limitar la administración de licencias por oficina, y las otras herramientas no se usan para administrar unidades administrativas en la nube."
+  }
+},
+{
+  "question": "Necesitas cumplir con los cambios planificados para el rol de Administrador de usuarios.\n\n¿Qué deberías hacer?",
+  "options": {
+    "A": "Crear una revisión de acceso.",
+    "B": "Crear una unidad administrativa.",
+    "C": "Modificar las asignaciones activas.",
+    "D": "Modificar la configuración del rol."
+  },
+  "correct": "D",
+  "explanation": {
+    "yes": "Modificar la configuración del rol permite configurar requisitos como justificación y aprobación para la activación del rol mediante Privileged Identity Management (PIM), cumpliendo con los cambios planificados.",
+    "no": {
+      "A": "Las revisiones de acceso se usan para revisar permisos existentes, no para configurar la activación de roles administrativos.",
+      "B": "Las unidades administrativas se usan para delegar administración por ámbito, no para modificar el comportamiento de activación de roles.",
+      "C": "Modificar asignaciones activas no configura los requisitos de justificación y aprobación para el rol."
+    }
+  }
+},
+{
+  "question": "Necesitas resolver el problema de las invitaciones de usuarios invitados.\n\n¿Qué deberías hacer para el inquilino de Azure AD?",
+  "options": {
+    "A": "Configurar la configuración de evaluación de acceso continuo.",
+    "B": "Configurar una política de acceso condicional.",
+    "C": "Configurar la configuración de revisiones de acceso.",
+    "D": "Modificar la configuración de colaboración externa."
+  },
+  "correct": "D",
+  "explanation": {
+    "yes": "La configuración de colaboración externa controla cómo se invitan y administran los usuarios invitados en Azure AD, lo que permite resolver los problemas relacionados con las invitaciones de usuarios externos.",
+    "no": {
+      "A": "La evaluación de acceso continuo se usa para reevaluar sesiones en tiempo real, no para administrar invitaciones de invitados.",
+      "B": "Las políticas de acceso condicional controlan el acceso, pero no la configuración de invitaciones de usuarios invitados.",
+      "C": "Las revisiones de acceso se usan para revisar permisos existentes, no para configurar el proceso de invitación."
+    }
+  }
+},
+{
+  "question": "Creas un área de trabajo de Log Analytics.\n\nNecesitas implementar los requisitos técnicos para la auditoría.\n\n¿Qué deberías configurar en Microsoft Entra ID?",
+  "options": {
+    "A": "Marca de la empresa",
+    "B": "Configuración de diagnósticos",
+    "C": "Identidades externas",
+    "D": "Registros de aplicaciones"
+  },
+  "correct": "B",
+  "explanation": {
+    "yes": "La configuración de diagnósticos en Microsoft Entra ID permite enviar los registros de auditoría y de inicio de sesión a Log Analytics para cumplir con los requisitos de auditoría y retención.",
+    "no": {
+      "A": "La marca de la empresa se usa para personalizar la experiencia visual de inicio de sesión, no para auditoría.",
+      "C": "Las identidades externas se usan para administrar usuarios invitados y colaboración externa, no para configurar registros de auditoría.",
+      "D": "Los registros de aplicaciones se usan para administrar aplicaciones, no para enviar registros de auditoría a Log Analytics."
+    }
+  }
+},
+{
+  "question": "Necesitas cumplir con los requisitos técnicos para la probabilidad de que las identidades de los usuarios hayan sido comprometidas.\n\n¿Qué deberían hacer primero los usuarios y qué deberías configurar? Para responder, selecciona las opciones apropiadas en el área de respuesta.\n\nNOTA: Cada selección correcta vale un punto.",
+  "type": "dropdown",
+  "items": [
+    {
+      "label": "Los usuarios deben primero:",
+      "options": [
+        "Proporcionar consentimiento para que cualquier aplicación acceda a los datos de Contoso.",
+        "Registrarse para la autenticación multifactor (MFA).",
+        "Registrarse para el restablecimiento de contraseña de autoservicio (SSPR)."
+      ],
+      "correct": "Registrarse para el restablecimiento de contraseña de autoservicio (SSPR)."
+    },
+    {
+      "label": "Debes configurar:",
+      "options": [
+        "Una política de riesgo de inicio de sesión",
+        "Una política de riesgo de usuario",
+        "Una política de Microsoft Entra Password Protection"
+      ],
+      "correct": "Una política de riesgo de usuario"
+    }
+  ],
+  "explanation": {
+    "yes": "El registro en SSPR permite que los usuarios restablezcan sus contraseñas cuando se detecta riesgo, y una política de riesgo de usuario permite forzar el cambio de contraseña cuando existe probabilidad de compromiso de identidad.",
+    "no": "El consentimiento de aplicaciones y el registro de MFA no cumplen directamente con el requisito de forzar cambios de contraseña por riesgo, y las políticas de Password Protection se enfocan en contraseñas débiles o prohibidas, no en identidades comprometidas."
+  }
+},
+{
+  "question": "Necesitas cumplir con los cambios planificados y los requisitos técnicos para App1.\n\n¿Qué deberías implementar?",
+  "options": {
+    "A": "un conjunto de políticas en Microsoft Intune",
+    "B": "Microsoft Entra Application Proxy",
+    "C": "una directiva de configuración de aplicaciones en Microsoft Intune",
+    "D": "un registro de aplicación en Microsoft Entra ID"
+  },
+  "correct": "D",
+  "explanation": {
+    "yes": "Un registro de aplicación en Microsoft Entra ID permite configurar App1 para autenticación, incluidos URI de redirección como se requiere, y habilita el acceso desde Internet con cuentas de Microsoft Entra.",
+    "no": {
+      "A": "Las directivas de Intune se usan para administrar dispositivos y aplicaciones, no para autenticar aplicaciones web personalizadas.",
+      "B": "Application Proxy se usa para publicar aplicaciones locales, no para aplicaciones web de Azure accesibles desde Internet.",
+      "C": "Las directivas de configuración de aplicaciones de Intune no proporcionan autenticación de aplicaciones web personalizadas."
+    }
+  }
+},
+{
+  "question": "Necesitas implementar los cambios planificados y los requisitos técnicos para el departamento de marketing.\n\n¿Qué deberías hacer? Para responder, selecciona las opciones apropiadas en el área de respuesta.\n\nNOTA: Cada selección correcta vale un punto.",
+  "type": "dropdown",
+  "items": [
+    {
+      "label": "Para configurar el acceso de usuarios:",
+      "options": [
+        "Un paquete de acceso",
+        "Una revisión de acceso",
+        "Una política de acceso condicional"
+      ],
+      "correct": "Un paquete de acceso"
+    },
+    {
+      "label": "Para habilitar la colaboración con fabrikam.com:",
+      "options": [
+        "Un dominio aceptado",
+        "Una organización conectada",
+        "Un nombre de dominio personalizado"
+      ],
+      "correct": "Una organización conectada"
+    }
+  ],
+  "explanation": {
+    "yes": "Los paquetes de acceso en Identity Governance permiten aprovisionar automáticamente acceso a sitios, grupos y aplicaciones con flujos de aprobación, y las organizaciones conectadas permiten habilitar la colaboración con usuarios externos como los de Fabrikam.",
+    "no": "Las revisiones de acceso y las políticas de acceso condicional no aprovisionan automáticamente recursos con aprobación, y los dominios aceptados o nombres de dominio personalizados no habilitan la colaboración estructurada con organizaciones externas."
+  }
+},
+{
+  "question": "Necesitas asignar licencias a los nuevos usuarios de Adatum. La solución debe cumplir con los requisitos técnicos.\n\n¿Qué tipo de objeto deberías crear?",
+  "options": {
+    "A": "un grupo de seguridad de usuarios dinámico",
+    "B": "un grupo de distribución",
+    "C": "una OU",
+    "D": "una unidad administrativa"
+  },
+  "correct": "A",
+  "explanation": {
+    "yes": "Un grupo de seguridad de usuarios dinámico permite asignar licencias automáticamente según atributos del usuario, como la ubicación, cumpliendo con los requisitos técnicos.",
+    "no": {
+      "B": "Los grupos de distribución se usan para correo electrónico y no admiten asignación automática de licencias.",
+      "C": "Las OUs se usan en Active Directory local y no para asignación de licencias en Microsoft Entra ID.",
+      "D": "Las unidades administrativas se usan para delegación administrativa, no para asignación de licencias."
+    }
+  }
+}
+
+  ]
+}
